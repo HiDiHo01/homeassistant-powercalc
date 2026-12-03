@@ -240,9 +240,15 @@ recognizable energy unit, it is assumed to already be in kWh.
 
 The same applies to a price sensor: when its unit is expressed per another energy unit
 (for example `EUR/MWh`, as some dynamic tariff integrations report), the price is
-converted to a per-kWh price before it is applied. The cost sensor also adopts the
-currency from the price sensor's unit (for example `€/kWh` results in a `€` cost
-sensor), falling back to the Home Assistant currency when the price sensor has no unit.
+converted to a per-kWh price before it is applied. The cost sensor takes its currency
+from the price sensor's unit and uses the Home Assistant currency if the price sensor
+provides no unit. Both `€/kWh` and `EUR/kWh` produce an `EUR` cost sensor. Home Assistant
+can display it with the `€` symbol.
+
+If the price currency differs from the currency of an existing total, PowerCalc keeps
+the total and reports the price currency in the `price_currency_conflict` attribute.
+It skips consumption during the conflict and resumes pricing when the source reports
+a usable price in the original currency. Reset and calibration require a known currency.
 
 ## Peak and off-peak tariffs
 
